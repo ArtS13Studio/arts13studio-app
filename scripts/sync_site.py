@@ -119,6 +119,10 @@ def main():
         (OUT / 'fonts').mkdir(parents=True, exist_ok=True)
         shutil.copy2(SITE / 'assets/fonts' / f, OUT / 'fonts' / f)
     shutil.copy2(SITE / 'assets/raven-brand-mark.png', OUT / 'raven.png')
+    # Заставка при запуске — та же, что на сайте: лес, метель, «ArtS13Studio» и музыка.
+    (OUT / 'intro').mkdir(parents=True, exist_ok=True)
+    for f in ['atmosphere/northern-entry.webp', 'atmosphere/poka-gorim-intro.mp3', 'snowfall.js', 'northern-entry.css']:
+        shutil.copy2(SITE / 'assets' / f, OUT / 'intro' / Path(f).name)
     data = {'tracks': tracks, 'albums': albums, 'catalog': items}
     (APP / 'src/data.js').write_text(
         '// Создано scripts/sync_site.py из сайта ArtS13Studio. Не править вручную.\n'

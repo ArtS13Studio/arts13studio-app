@@ -173,3 +173,23 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 13p
   .player-volume input { width: 80px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* --- Своя шапка окна (системная рамка выключена) --- */
+:root { --titlebar-h: 34px; }
+.app { height: calc(100vh - var(--titlebar-h)); }
+.titlebar { position: relative; z-index: 10002; display: flex; height: var(--titlebar-h); background: #07090b; -webkit-user-select: none; user-select: none; }
+html.northern-entry-pending .titlebar { background: transparent; }
+.titlebar-drag { flex: 1; height: 100%; }
+.titlebar-buttons { display: flex; }
+.tb-btn { display: grid; place-items: center; width: 46px; height: 100%; padding: 0; border: 0; background: transparent; color: #aeb7bd; transition: background .12s, color .12s; }
+.tb-btn svg { width: 11px; height: 11px; }
+.tb-btn:hover { background: #1a2227; color: #fff; }
+.tb-close:hover { background: #ed0928; color: #fff; }
+.tb-btn:focus-visible { outline-offset: -2px; }
+.sidebar { border-top: 0; }
+.northern-entry-skip { position: absolute; z-index: 2; bottom: 26px; left: 0; right: 0; margin: 0; text-align: center; color: rgba(225, 233, 242, .55); font: 500 11px/1.4 Manrope, sans-serif; letter-spacing: .2em; text-transform: uppercase; animation: entry-wordmark 8s ease both; }
+.titlebar[hidden] { display: none; }
+.titlebar[hidden] ~ .app { height: 100vh; }
+/* Боковая панель продолжается под шапкой — окно выглядит цельным. */
+.titlebar::before { content: ""; width: 236px; flex-shrink: 0; height: 100%; background: #0b0f12; border-right: 1px solid var(--line); }
+html.northern-entry-pending .titlebar::before { background: transparent; border-color: transparent; }

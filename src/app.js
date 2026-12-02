@@ -319,6 +319,27 @@
   }
   $('[data-update-close]').addEventListener('click', () => { $('[data-update]').hidden = true; });
 
+  /* ---------- Шапка окна ---------- */
+  const win = T?.window?.getCurrentWindow?.();
+  if (win) {
+    const maxIcon = $('[data-max-icon]');
+    const maxBtn = $('[data-win="maximize"]');
+    const syncMax = async () => {
+      const maximized = await win.isMaximized().catch(() => false);
+      maxIcon.innerHTML = maximized
+        ? '<rect x="2.2" y="3.8" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4 3.8V2.2h5.8V8H8.2" fill="none" stroke="currentColor" stroke-width="1.2"/>'
+        : '<rect x="2.2" y="2.2" width="7.6" height="7.6" fill="none" stroke="currentColor" stroke-width="1.2"/>';
+      maxBtn.title = maxBtn.ariaLabel = maximized ? 'Восстановить' : 'Развернуть';
+    };
+    $('[data-win="minimize"]').addEventListener('click', () => win.minimize());
+    maxBtn.addEventListener('click', () => win.toggleMaximize());
+    $('[data-win="close"]').addEventListener('click', () => win.close());
+    win.onResized(syncMax);
+    syncMax();
+  } else {
+    $('.titlebar').hidden = true; // в обычном браузере своя шапка не нужна
+  }
+
   /* ---------- Старт ---------- */
   setShuffle(state.shuffle); setRepeat(state.repeat); setVolume(state.volume);
   renderAlbums(); renderAlbum(); renderCatalog();

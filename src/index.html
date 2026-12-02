@@ -4,9 +4,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ArtS13Studio</title>
+  <link rel="stylesheet" href="content/intro/northern-entry.css" />
   <link rel="stylesheet" href="app.css" />
 </head>
 <body>
+  <!-- Своя шапка окна вместо системной рамки: перетаскивание, свернуть, развернуть, закрыть. -->
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="titlebar-drag" data-tauri-drag-region></div>
+    <div class="titlebar-buttons">
+      <button type="button" class="tb-btn" data-win="minimize" aria-label="Свернуть" title="Свернуть"><svg viewBox="0 0 12 12"><path d="M2 6.5h8" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      <button type="button" class="tb-btn" data-win="maximize" aria-label="Развернуть" title="Развернуть"><svg viewBox="0 0 12 12" data-max-icon><rect x="2.2" y="2.2" width="7.6" height="7.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      <button type="button" class="tb-btn tb-close" data-win="close" aria-label="Закрыть" title="Закрыть"><svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.2"/></svg></button>
+    </div>
+  </header>
   <div class="app">
     <!-- Боковая панель: разделы приложения и связь со студией. -->
     <aside class="sidebar">
@@ -151,6 +161,8 @@
     </form>
   </dialog>
 
+  <script src="content/intro/snowfall.js"></script>
+  <script src="intro.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
