@@ -1,9 +1,11 @@
 # Сборка установщика для Windows и выпуск в Releases.
-# Запускается, когда в репозиторий отправлен тег вида v0.1.0, или вручную (Actions → «Выпуск для Windows» → Run workflow).
+# Запускается при отправке в ветку release (или тега v*), а также вручную: Actions → «Выпуск для Windows» → Run workflow.
+# Тег версии (v0.1.0 и т. д.) создаётся автоматически из версии в src-tauri/tauri.conf.json.
 name: Выпуск для Windows
 
 on:
   push:
+    branches: [release]
     tags: ['v*']
   workflow_dispatch:
 
@@ -30,6 +32,7 @@ jobs:
       - run: npm ci
 
       - uses: tauri-apps/tauri-action@v0
+        # Если такая версия уже выпущена, файлы просто заменятся в том же релизе.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Ключ подписи обновлений: Settings → Secrets and variables → Actions.

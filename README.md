@@ -32,11 +32,12 @@
    ```
    Для длительности треков нужен `ffprobe` (входит в ffmpeg); без него длительность посчитает сам плеер.
 3. Увеличьте версию в `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` и `package.json` (например, 0.1.0 → 0.2.0).
-4. Закоммитьте и отправьте тег:
+4. Закоммитьте и отправьте изменения в ветку `release` (сборка запускается именно от неё):
    ```
-   git tag v0.2.0
-   git push origin main --tags
+   git push origin main
+   git push origin main:release
    ```
+   Можно и вручную: вкладка Actions → «Выпуск для Windows» → Run workflow.
 5. GitHub Actions соберёт установщик (≈15 минут) и выложит его в Releases. Установленные программы обновятся сами.
 
 ## Устройство
