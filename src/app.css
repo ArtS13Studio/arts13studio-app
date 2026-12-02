@@ -23,7 +23,7 @@ img { display: block; max-width: 100%; }
 /* --- Боковая панель --- */
 .sidebar { grid-row: 1; display: flex; flex-direction: column; gap: 26px; padding: 22px 16px; border-right: 1px solid var(--line); background: linear-gradient(180deg, #0b0f12, #07090b); }
 .brand { display: flex; gap: 10px; align-items: center; padding: 0 6px; }
-.brand img { filter: saturate(.4); }
+.brand img { border-radius: 9px; }
 .brand strong { display: block; font: 400 22px/1 var(--title); letter-spacing: .015em; }
 .brand strong span { color: var(--red); }
 .brand small { color: var(--muted); font-size: 10px; letter-spacing: .08em; }
