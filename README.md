@@ -17,7 +17,7 @@
 
 ## Установка
 
-1. Откройте [Releases](https://github.com/ArtSerafim/arts13-app/releases/latest) и скачайте `ArtS13Studio_…_x64-setup.exe`.
+1. Откройте [Releases](https://github.com/ArtS13Studio/arts13-app/releases/latest) и скачайте `ArtS13Studio_…_x64-setup.exe`.
 2. Запустите. Права администратора не нужны, программа ставится только для текущего пользователя.
 3. Если Windows предупредит «Система Windows защитила ваш компьютер» — «Подробнее» → «Выполнить в любом случае».
    Это из-за того, что у программы нет платной цифровой подписи.
