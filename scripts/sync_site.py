@@ -16,6 +16,9 @@ SITE = Path(sys.argv[1]) if len(sys.argv) > 1 else APP.parent / 'arts13studio.gi
 OUT = APP / 'src' / 'content'
 MEDIA = APP / 'media' / 'audio'  # музыка кладётся рядом с программой (bundle.resources), а не внутрь exe
 SITE_URL = 'https://arts13studio.github.io'
+# Раздел «Новые релизы» в начале приложения: имена MP3 в нужном порядке.
+# Треки, которых на сайте нет ни в одном альбоме, попадают сюда автоматически.
+NEW_RELEASES = ['old-norse-odin-narod.mp3', 'regame-svoya-legenda.mp3']
 
 
 def text(fragment):
@@ -72,13 +75,23 @@ def music():
             'about': first(r'</h2>\s*</div>\s*<p>(.*?)</p>', body) or first(r'<header[^>]*>.*?</div>\s*<p>(.*?)</p>', body),
             'tracks': idx,
         })
+    # Треки вне альбомов (новые релизы на первом экране сайта) — отдельным разделом в начале.
+    placed = {i for a in albums for i in a['tracks']}
+    by_file = {t['audio']: i for i, t in enumerate(tracks)}
+    fresh = [by_file[f] for f in NEW_RELEASES if f in by_file]
+    fresh += [i for i in range(len(tracks)) if i not in placed and i not in fresh]
+    if fresh:
+        albums.insert(0, {'id': 'new', 'title': 'Новые релизы', 'eyebrow': '13 AI the Dark · новое',
+                          'about': 'Свежие треки студии — первыми.', 'tracks': fresh})
     # медиа
     if MEDIA.exists():
         shutil.rmtree(MEDIA)
     MEDIA.mkdir(parents=True)
     for t in tracks:
         shutil.copy2(SITE / 'assets/audio' / t['audio'], MEDIA / t['audio'])
-        resize(SITE / 'assets/music/medium' / t['cover'], OUT / 'covers' / t['cover'], 512)
+        # обложка: берём самый крупный из доступных размеров
+        src = next(d / t['cover'] for d in [SITE / 'assets/music/medium', SITE / 'assets/music', SITE / 'assets/music/small'] if (d / t['cover']).exists())
+        resize(src, OUT / 'covers' / t['cover'], 512)
         if not t.get('duration'):
             t['duration'] = duration(MEDIA / t['audio'])
     return tracks, albums

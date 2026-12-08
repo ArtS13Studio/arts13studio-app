@@ -81,6 +81,14 @@
     shuffle: $('[data-p-shuffle]'), repeat: $('[data-p-repeat]'), mute: $('[data-p-mute]'),
     seek: $('[data-p-seek]'), time: $('[data-p-time]'), dur: $('[data-p-dur]'), volume: $('[data-p-volume]'),
   };
+  // Если список треков изменился (вышли новые), сохранённые номера треков устарели — сбрасываем их
+  // и один раз открываем раздел «Новые релизы».
+  const sig = tracks.map((t) => t.audio).join('|');
+  if (store.get('dataSig', '') !== sig) {
+    ['queue', 'current'].forEach((k) => { try { localStorage.removeItem(`arts13.${k}`); } catch (e) { /* не критично */ } });
+    if (albums.some((a) => a.id === 'new')) store.set('album', 'new');
+    store.set('dataSig', sig);
+  }
   const state = {
     queue: store.get('queue', albums[0].tracks),
     current: store.get('current', -1),

@@ -2,6 +2,15 @@
 window.ARTS13 = {
  "tracks": [
   {
+   "title": "#Old Norse — Один народ",
+   "cover": "old-norse-odin-narod-player.webp",
+   "audio": "old-norse-odin-narod.mp3",
+   "duration": "3:02",
+   "mood": "«Много голосов, одна песня» — так звучит припев по-русски.",
+   "story": "Мать подаёт хлеб и соль. Бабушка поёт старую песню, а ребёнок уже знает каждое слово. Весной река уносит мост. Сестра приносит верёвку, отец рубит дерево, брат несёт его к реке. Вскоре под ногами танцующих детей снова гремят доски. Когда бабушка умолкает, ребёнок продолжает петь, и с другого берега ему отвечает голос.",
+   "url": "https://arts13studio.github.io/music/#track-old-norse-odin-narod"
+  },
+  {
    "title": "#Код ворона",
    "cover": "kod-vorona-cover.webp",
    "audio": "kod-vorona.mp3",
@@ -101,6 +110,15 @@ window.ARTS13 = {
    "url": "https://arts13studio.github.io/music/#track-raznye-golosa"
   },
   {
+   "title": "RE:GAME — Своя легенда",
+   "cover": "regame-svoya-legenda-cover.webp",
+   "audio": "regame-svoya-legenda.mp3",
+   "duration": "3:24",
+   "mood": "Сингл для RE:GAME.",
+   "story": "Над облаками раскинулись мосты между башнями и портами. Куда идти дальше, герой песни выбирает сам.",
+   "url": "https://arts13studio.github.io/music/#track-regame-svoya-legenda"
+  },
+  {
    "title": "Шествия",
    "cover": "shestviya-cover.webp",
    "audio": "shestviya.mp3",
@@ -157,30 +175,41 @@ window.ARTS13 = {
  ],
  "albums": [
   {
+   "id": "new",
+   "title": "Новые релизы",
+   "eyebrow": "13 AI the Dark · новое",
+   "about": "Свежие треки студии — первыми.",
+   "tracks": [
+    0,
+    12
+   ]
+  },
+  {
    "id": "dark-music",
    "title": "#Dark Music",
    "eyebrow": "13 AI the Dark · альбом",
    "about": "Семь треков. Холодный свет, городские тени и свои люди рядом.",
    "tracks": [
-    0,
     1,
     2,
     3,
     4,
     5,
-    6
+    6,
+    7
    ]
   },
   {
    "id": "singles",
    "title": "Синглы",
    "eyebrow": "Отдельные истории",
-   "about": "Самостоятельные и совместные релизы, которые живут как отдельные истории проекта.",
+   "about": "Самостоятельные и совместные релизы проекта. Последний сингл — «Один народ».",
    "tracks": [
-    7,
     8,
     9,
-    10
+    10,
+    11,
+    12
    ]
   },
   {
@@ -189,12 +218,12 @@ window.ARTS13 = {
    "eyebrow": "13 AI the Dark · альбом",
    "about": "Шесть историй о разных традициях, памяти и людях, которые не спорят за право быть главными, а создают общее дело.",
    "tracks": [
-    11,
-    12,
     13,
     14,
     15,
-    16
+    16,
+    17,
+    18
    ]
   }
  ],
