@@ -18,7 +18,7 @@ MEDIA = APP / 'media' / 'audio'  # музыка кладётся рядом с �
 SITE_URL = 'https://arts13studio.github.io'
 # Раздел «Новые релизы» в начале приложения: имена MP3 в нужном порядке.
 # Треки, которых на сайте нет ни в одном альбоме, попадают сюда автоматически.
-NEW_RELEASES = ['old-norse-odin-narod.mp3', 'regame-svoya-legenda.mp3']
+NEW_RELEASES = ['old-norse-odin-narod.mp3', 'old-norse-rodnya.mp3', 'regame-svoya-legenda.mp3']
 
 
 def text(fragment):
@@ -61,6 +61,8 @@ def music():
         t['duration'] = first(r'class="track-duration">([^<]+)<', body)
         t['mood'] = first(r'class="(?:library-track-mood|featured-release-lead)[^"]*">(.*?)</p>', body)
         t['story'] = first(r'class="(?:library-track-story|featured-release-story)[^"]*">(.*?)</p>', body)
+        if not t['mood'] and 'Антирелиз' in body:
+            t['mood'] = 'Антирелиз'
         t['url'] = f"{SITE_URL}/music/#{card.group(0).split('id=\"')[1].split('\"')[0]}" if 'id="' in card.group(0).split('>')[0] else f'{SITE_URL}/music/'
     albums = []
     for sec in re.finditer(r'<section[^>]*class="album-section"[^>]*id="([^"]+)"[^>]*>(.*?)</section>', page, re.S):

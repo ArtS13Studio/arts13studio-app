@@ -171,6 +171,15 @@ window.ARTS13 = {
    "mood": "Разные знаки оставляют след в одной вещи.",
    "story": "Три традиции встречаются не ради спора, а ради общей работы. Каждый знак оставляет свой след в вещи, которую невозможно было бы создать в одиночку.",
    "url": "https://arts13studio.github.io/music/"
+  },
+  {
+   "title": "#Old Norse — Своим богам я родня",
+   "cover": "old-norse-rodnya-cover.webp",
+   "audio": "old-norse-rodnya.mp3",
+   "duration": "3:22",
+   "mood": "Антирелиз",
+   "story": "",
+   "url": "https://arts13studio.github.io/music/#track-old-norse-rodnya"
   }
  ],
  "albums": [
@@ -181,6 +190,7 @@ window.ARTS13 = {
    "about": "Свежие треки студии — первыми.",
    "tracks": [
     0,
+    19,
     12
    ]
   },
