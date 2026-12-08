@@ -16,9 +16,9 @@ SITE = Path(sys.argv[1]) if len(sys.argv) > 1 else APP.parent / 'arts13studio.gi
 OUT = APP / 'src' / 'content'
 MEDIA = APP / 'media' / 'audio'  # музыка кладётся рядом с программой (bundle.resources), а не внутрь exe
 SITE_URL = 'https://arts13studio.github.io'
-# Раздел «Новые релизы» в начале приложения: имена MP3 в нужном порядке.
-# Треки, которых на сайте нет ни в одном альбоме, попадают сюда автоматически.
-NEW_RELEASES = ['old-norse-odin-narod.mp3', 'old-norse-rodnya.mp3', 'regame-svoya-legenda.mp3']
+# Раздел «Новый релиз» в начале приложения — всегда один ключевой трек (имя его MP3).
+# Остальные треки, которых на сайте нет ни в одном альбоме, уходят в начало «Синглов».
+NEW_RELEASE = 'old-norse-rodnya.mp3'
 
 
 def text(fragment):
@@ -80,11 +80,16 @@ def music():
     # Треки вне альбомов (новые релизы на первом экране сайта) — отдельным разделом в начале.
     placed = {i for a in albums for i in a['tracks']}
     by_file = {t['audio']: i for i, t in enumerate(tracks)}
-    fresh = [by_file[f] for f in NEW_RELEASES if f in by_file]
-    fresh += [i for i in range(len(tracks)) if i not in placed and i not in fresh]
-    if fresh:
-        albums.insert(0, {'id': 'new', 'title': 'Новые релизы', 'eyebrow': '13 AI the Dark · новое',
-                          'about': 'Свежие треки студии — первыми.', 'tracks': fresh})
+    key = by_file.get(NEW_RELEASE)
+    for a in albums:                                    # ключевой трек — только в «Новом релизе»
+        a['tracks'] = [i for i in a['tracks'] if i != key]
+    loose = [i for i in range(len(tracks)) if i not in placed and i != key]
+    singles = next((a for a in albums if a['id'] == 'singles'), None)
+    if singles and loose:
+        singles['tracks'] = loose + singles['tracks']
+    if key is not None:
+        albums.insert(0, {'id': 'new', 'title': 'Новый релиз', 'eyebrow': '13 AI the Dark · новое',
+                          'about': 'Ключевой трек студии прямо сейчас.', 'tracks': [key]})
     # медиа
     if MEDIA.exists():
         shutil.rmtree(MEDIA)

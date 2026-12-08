@@ -1,6 +1,6 @@
 [package]
 name = "arts13-app"
-version = "0.4.0"
+version = "0.5.0"
 description = "ArtS13Studio — музыка 13 AI the Dark, коллекция 13th и связь со студией"
 authors = ["ArtS13Studio"]
 edition = "2021"
