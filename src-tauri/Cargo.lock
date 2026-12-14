@@ -70,7 +70,7 @@ dependencies = [
 
 [[package]]
 name = "arts13-app"
-version = "0.2.0"
+version = "0.7.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -82,6 +82,7 @@ dependencies = [
  "tauri-plugin-process",
  "tauri-plugin-single-instance",
  "tauri-plugin-updater",
+ "windows",
 ]
 
 [[package]]

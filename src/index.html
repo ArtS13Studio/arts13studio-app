@@ -4,61 +4,80 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ArtS13Studio</title>
+  <link rel="preload" as="image" href="art/raven-storm.webp" />
+  <link rel="preload" as="image" href="art/line-07.webp" />
+  <link rel="preload" as="image" href="art/dark-music.webp" />
+  <link rel="icon" href="app-icon.png" />
   <link rel="stylesheet" href="content/intro/northern-entry.css" />
   <link rel="stylesheet" href="app.css" />
 </head>
 <body>
-  <!-- Своя шапка окна вместо системной рамки: перетаскивание, свернуть, развернуть, закрыть. -->
-  <header class="titlebar" data-tauri-drag-region>
-    <div class="titlebar-drag" data-tauri-drag-region></div>
-    <div class="titlebar-buttons">
-      <button type="button" class="tb-btn" data-win="minimize" aria-label="Свернуть" title="Свернуть"><svg viewBox="0 0 12 12"><path d="M2 6.5h8" stroke="currentColor" stroke-width="1.2"/></svg></button>
-      <button type="button" class="tb-btn" data-win="maximize" aria-label="Развернуть" title="Развернуть"><svg viewBox="0 0 12 12" data-max-icon><rect x="2.2" y="2.2" width="7.6" height="7.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
-      <button type="button" class="tb-btn tb-close" data-win="close" aria-label="Закрыть" title="Закрыть"><svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.2"/></svg></button>
-    </div>
-  </header>
   <div class="app">
-    <!-- Боковая панель: разделы приложения и связь со студией. -->
     <aside class="sidebar">
-      <div class="brand"><img src="app-icon.png" alt="" width="44" height="44" /><div><strong>ArtS<span>13</span>Studio</strong><small>13th · 13 AI the Dark</small></div></div>
+      <div class="brand" data-tauri-drag-region>
+        <img src="app-icon.png" alt="" width="56" height="56" />
+        <strong>ArtS<span>13</span>Studio</strong>
+      </div>
       <nav class="nav" aria-label="Разделы">
-        <button type="button" data-view="music" class="is-active">Музыка</button>
-        <button type="button" data-view="catalog">Коллекция 13th</button>
-        <button type="button" data-view="projects">Проекты</button>
-        <button type="button" data-view="contact">Связь</button>
+        <button data-view="music" class="is-active"><i data-icon="music"></i>Музыка</button>
+        <button data-view="catalog"><i data-icon="shirt"></i>Коллекция 13TH</button>
+        <button data-view="projects"><i data-icon="grid"></i>Проекты</button>
+        <button data-view="contact"><i data-icon="chat"></i>Связь</button>
+        <div class="divider" aria-hidden="true"><i></i></div>
+        <p>Моя музыка</p>
+        <button data-view="favorites"><i data-icon="heart"></i>Избранное<small data-count hidden></small></button>
+        <button data-view="recent"><i data-icon="history"></i>Недавние</button>
       </nav>
       <div class="sidebar-foot">
-        <button type="button" class="btn btn-red" data-link="vk">Написать нам</button>
+        <button class="btn btn-red" data-link="vk"><i data-icon="vk"></i>Написать нам</button>
         <p class="version" data-version></p>
       </div>
     </aside>
+    <div class="workspace">
+      <header class="toolbar" data-tauri-drag-region>
+        <div class="history-buttons">
+          <button class="icon-btn" data-back data-icon="left" title="Назад (Alt+←)" disabled></button>
+          <button class="icon-btn" data-forward data-icon="right" title="Вперёд (Alt+→)" disabled></button>
+        </div>
+        <div class="search">
+          <i data-icon="search"></i>
+          <input type="search" data-search placeholder="Треки, альбомы и одежда" aria-label="Поиск по музыке и коллекции" autocomplete="off" spellcheck="false" />
+          <kbd>Ctrl K</kbd>
+          <button class="icon-btn" data-clear data-icon="close" title="Закрыть поиск" hidden></button>
+        </div>
+        <div class="drag" data-tauri-drag-region></div>
+        <button class="icon-btn" data-options data-icon="gear" title="Настройки" aria-label="Настройки" aria-haspopup="dialog"></button>
+        <div class="titlebar" data-tauri-drag-region>
+          <button type="button" class="tb-btn" data-win="minimize" aria-label="Свернуть" title="Свернуть"><svg viewBox="0 0 12 12"><path d="M2 6.5h8" stroke="currentColor" stroke-width="1.2"/></svg></button>
+          <button type="button" class="tb-btn" data-win="maximize" aria-label="Развернуть" title="Развернуть"><svg viewBox="0 0 12 12" data-max-icon><rect x="2.2" y="2.2" width="7.6" height="7.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+          <button type="button" class="tb-btn tb-close" data-win="close" aria-label="Закрыть" title="Закрыть"><svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        </div>
+      </header>
+      <main class="main">
+        <div class="update-bar" data-update hidden>
+          <span data-update-text></span>
+          <button class="btn btn-red btn-small" data-update-install>Обновить</button>
+          <button class="update-close" data-update-close data-icon="close" title="Скрыть"></button>
+        </div>
+        <section class="view is-active" data-view-panel="music">
+          <section class="spotlight" data-feature aria-label="В центре внимания"></section>
+          <div class="section-head">
+            <h2>Альбомы и синглы</h2>
+            <button class="more" data-go="tracks">Все треки<i data-icon="right"></i></button>
+          </div>
+          <div class="albums" data-albums></div>
+          <div data-home-list></div>
+        </section>
+        <section class="view" data-view-panel="library" data-library></section>
+        <section class="view" data-view-panel="results" data-results aria-label="Результаты поиска"></section>
+        <section class="view" data-view-panel="catalog">
+          <header class="view-head store-head">
+            <p class="eyebrow">Авторская одежда</p>
+            <h1>Коллекция <em>13TH</em></h1>
+            <p class="lead">Выберите дизайн и укажите размер. Итоговую цену согласуем во ВКонтакте.</p>
+          </header>
 
-    <main class="main">
-      <div class="update-bar" data-update hidden>
-        <span data-update-text></span>
-        <button type="button" class="btn btn-red btn-small" data-update-install>Обновить</button>
-        <button type="button" class="update-close" data-update-close aria-label="Скрыть">×</button>
-      </div>
-
-      <!-- Музыка -->
-      <section class="view is-active" data-view-panel="music">
-        <header class="view-head">
-          <p class="eyebrow">13 AI the Dark</p>
-          <h1>Музыка</h1>
-          <p class="lead">Северная атмосфера, электричество города и истории, в которых узнаёшь себя. Всё уже на компьютере — интернет не нужен.</p>
-        </header>
-        <div class="albums" data-albums></div>
-        <div class="album-detail" data-album-detail></div>
-      </section>
-
-      <!-- Каталог -->
-      <section class="view" data-view-panel="catalog">
-        <header class="view-head">
-          <p class="eyebrow">13th · одежда с характером</p>
-          <h1>Коллекция 13th</h1>
-          <p class="lead">Выберите вещь и нажмите «Хочу такую» — соберём заявку и отправим во ВКонтакте. Цену назовём после выбора размера и способа печати.</p>
-        </header>
-        <div class="filters" role="group" aria-label="Тип одежды" data-filters>
+          <div class="filters" role="group" aria-label="Тип одежды" data-filters>
           <button type="button" data-filter="all" aria-pressed="true">Все</button>
           <button type="button" data-filter="autumn" aria-pressed="false">Осень · славянская серия</button>
           <button type="button" data-filter="limited" aria-pressed="false">Limited · 3 шт.</button>
@@ -75,7 +94,7 @@
         <header class="view-head">
           <p class="eyebrow">ArtS13Studio</p>
           <h1>Проекты</h1>
-          <p class="lead">Всё, чем живёт студия: одежда, музыка, клипы и совместные истории. Ссылки откроются в браузере.</p>
+          <p class="lead">Одежда, музыка и клипы студии. Ссылки откроются в браузере.</p>
         </header>
         <div class="projects">
           <button type="button" class="project" data-link="site"><span class="eyebrow">Сайт</span><strong>arts13studio.github.io</strong><p>Коллекция, услуги, условия заказа и контакты.</p></button>
@@ -91,12 +110,12 @@
       <section class="view" data-view-panel="contact">
         <header class="view-head">
           <p class="eyebrow">Есть своя идея?</p>
-          <h1>Давай сделаем её осязаемой</h1>
-          <p class="lead">Вся связь — через ВКонтакте: пишите в сообщения группы, ответит менеджер студии. Готовый макет не обязателен — расскажите, для кого и зачем хотите сделать вещь.</p>
+          <h1>Напишите в студию</h1>
+          <p class="lead">Расскажите в сообщениях группы, для кого хотите сделать вещь. Если есть эскиз или пример, приложите его к сообщению.</p>
         </header>
         <div class="contact-actions">
           <button type="button" class="btn btn-red" data-link="vk">Написать во ВКонтакте</button>
-          <button type="button" class="btn" data-link="mail">art13studio@vk.com</button>
+          <button type="button" class="btn" data-link="mail">Официальная почта · art13studio@vk.com</button>
         </div>
         <div class="steps">
           <div><span>01</span><strong>Идея</strong><p>Для кого вещь, её настроение и ваши референсы.</p></div>
@@ -106,32 +125,58 @@
         </div>
         <button type="button" class="text-link" data-link="order">Как заказать: оплата, доставка и возврат</button>
       </section>
-    </main>
+      </main>
+    </div>
 
-    <!-- Плеер -->
     <footer class="player" data-player>
-      <div class="player-track">
-        <img data-p-cover src="content/raven.png" alt="" width="56" height="56" />
-        <div><strong data-p-title>Выберите трек</strong><span data-p-album>13 AI the Dark</span></div>
+      <div class="player-info">
+        <button class="player-track" data-open-current title="Показать в альбоме">
+          <img data-p-cover src="app-icon.png" alt="" width="58" height="58" />
+          <span><strong data-p-title>Выберите трек</strong><small data-p-album>13 AI the Dark</small></span>
+        </button>
+        <button class="icon-btn favorite" data-player-heart data-icon="heart" title="В избранное"></button>
       </div>
       <div class="player-center">
         <div class="player-controls">
-          <button type="button" data-p-shuffle class="icon-btn" aria-pressed="false" title="Перемешать" data-icon="shuffle"></button>
-          <button type="button" data-p-prev class="icon-btn" title="Предыдущий (Ctrl+Alt+←)" data-icon="prev"></button>
-          <button type="button" data-p-play class="play-btn" title="Играть / пауза (Ctrl+Alt+Пробел)" data-icon="play"></button>
-          <button type="button" data-p-next class="icon-btn" title="Следующий (Ctrl+Alt+→)" data-icon="next"></button>
-          <button type="button" data-p-repeat class="icon-btn" aria-pressed="false" title="Повтор: выключен" data-icon="repeat"></button>
+          <button data-p-shuffle class="icon-btn" aria-pressed="false" title="Перемешать" data-icon="shuffle"></button>
+          <button data-p-prev class="icon-btn skip" title="Предыдущий (Ctrl+Alt+←)" data-icon="prev"></button>
+          <button data-p-play class="play-btn" title="Играть / пауза (Ctrl+Alt+Пробел)" data-icon="play"></button>
+          <button data-p-next class="icon-btn skip" title="Следующий (Ctrl+Alt+→)" data-icon="next"></button>
+          <button data-p-repeat class="icon-btn" aria-pressed="false" title="Повтор выключен" data-icon="repeat"></button>
         </div>
         <div class="player-seek"><span data-p-time>0:00</span><input type="range" data-p-seek min="0" max="1000" value="0" aria-label="Позиция" /><span data-p-dur>0:00</span></div>
       </div>
-      <div class="player-volume"><button type="button" data-p-mute class="icon-btn" title="Звук" data-icon="volume"></button><input type="range" data-p-volume min="0" max="100" value="80" aria-label="Громкость" /></div>
+      <div class="player-volume">
+        <button class="icon-btn" data-go="queue" data-queue-btn data-icon="queue" title="Очередь воспроизведения"></button>
+        <span class="pipe"></span>
+        <button data-p-mute class="icon-btn" title="Звук" data-icon="volume"></button>
+        <input type="range" data-p-volume min="0" max="100" value="80" aria-label="Громкость" />
+      </div>
       <audio data-audio preload="metadata"></audio>
     </footer>
   </div>
+  <dialog class="sheet settings" data-settings aria-labelledby="prefs-heading">
+    <form method="dialog" class="sheet-form">
+      <button class="sheet-close" aria-label="Закрыть" data-icon="close"></button>
+      <h2 id="prefs-heading">Настройки</h2>
+      <fieldset class="icon-field">
+        <legend>Значок приложения</legend>
+        <div class="styles" data-styles></div>
+      </fieldset>
+      <p class="sheet-note" data-icon-status role="status"></p>
+      <label class="pref"><input type="checkbox" data-intro />Показывать заставку при запуске</label>
+      <label class="pref"><input type="checkbox" data-history-enabled />Запоминать недавние треки</label>
+      <p class="sheet-note">Избранное и история хранятся на этом компьютере.</p>
+      <h3>Горячие клавиши</h3>
+      <div class="hotkeys"><span>Поиск</span><kbd>Ctrl K</kbd><span>Играть / пауза</span><kbd>Ctrl Alt Пробел</kbd><span>Предыдущий / следующий</span><kbd>Ctrl Alt ← / →</kbd></div>
+      <button class="btn btn-red">Готово</button>
+    </form>
+  </dialog>
+
 
   <dialog class="sheet" data-sheet aria-labelledby="sheet-title">
     <form method="dialog" class="sheet-form">
-      <button type="submit" class="sheet-close" aria-label="Закрыть">×</button>
+      <button type="submit" formnovalidate class="sheet-close" aria-label="Закрыть">×</button>
       <p class="eyebrow">Заявка на вещь</p>
       <h2 id="sheet-title" data-s-title></h2>
       <p class="sheet-ref" data-s-ref></p>
@@ -154,10 +199,9 @@
       <label>Как к вам обращаться <span>необязательно</span><input type="text" name="name" /></label>
       <div class="sheet-actions">
         <button type="button" class="btn btn-red" data-send="vk">Написать во ВКонтакте</button>
-        <button type="button" class="btn" data-send="mail">Отправить на почту</button>
       </div>
       <p class="sheet-status" data-s-status role="status" aria-live="polite"></p>
-      <p class="sheet-note">Вся связь — через ВКонтакте: сообщение придёт менеджерам студии. Заявка ни к чему не обязывает — оплата только после согласования.</p>
+      <p class="sheet-note">Скопируем заявку и откроем сообщения группы. Вставьте текст и отправьте его менеджеру. Оплата после согласования.</p>
     </form>
   </dialog>
 

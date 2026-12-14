@@ -1,4 +1,6 @@
 //! ArtS13Studio: окно с плеером и каталогом, значок в трее, горячие клавиши, автообновление.
+mod icons;
+
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use tauri::{
@@ -71,7 +73,7 @@ pub fn run() {
                 })
                 .build(),
         )
-        .invoke_handler(tauri::generate_handler![now_playing])
+        .invoke_handler(tauri::generate_handler![now_playing, icons::choose_icon])
         .setup(move |app| {
             // Глобальные клавиши: Ctrl+Alt+Пробел, Ctrl+Alt+→, Ctrl+Alt+←.
             // Если какую-то уже заняла другая программа, просто пропускаем её.
