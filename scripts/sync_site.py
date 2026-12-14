@@ -104,6 +104,34 @@ def music():
     return tracks, albums
 
 
+def extras(tracks, albums):
+    """Альбомы, которых ещё нет на сайте: папки extras/<имя>/ с album.json, MP3 и обложками."""
+    root = APP / 'extras'
+    for meta in sorted(root.glob('*/album.json')) if root.exists() else []:
+        folder = meta.parent
+        data = json.loads(meta.read_text(encoding='utf-8'))
+
+        def add(t):
+            shutil.copy2(folder / t['audio'], MEDIA / t['audio'])
+            resize(folder / t['cover'], OUT / 'covers' / t['cover'], 512)
+            tracks.append({'title': t['title'], 'cover': t['cover'], 'audio': t['audio'],
+                           'duration': t.get('duration') or duration(folder / t['audio']),
+                           'mood': t.get('mood', ''), 'story': t.get('story', ''),
+                           'url': t.get('url', f'{SITE_URL}/music/')})
+            return len(tracks) - 1
+
+        for a in data.get('albums', []):
+            idx = [add(t) for t in a['tracks']]
+            album = {k: a.get(k, '') for k in ('id', 'title', 'eyebrow', 'about')} | {'tracks': idx}
+            pos = next((i + 1 for i, x in enumerate(albums) if x['id'] == a.get('after')), 0)
+            albums.insert(pos, album)
+        singles = next((x for x in albums if x['id'] == 'singles'), None)
+        for t in data.get('singles', []):
+            i = add(t)
+            if singles:
+                singles['tracks'].insert(0, i)
+
+
 def catalog():
     page = (SITE / 'clothing/index.html').read_text(encoding='utf-8')
     items = []
@@ -134,6 +162,7 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     tracks, albums = music()
+    extras(tracks, albums)
     items = catalog()
     for f in ['CaesarDressingCyrillic.woff2', 'Manrope.woff2']:
         (OUT / 'fonts').mkdir(parents=True, exist_ok=True)

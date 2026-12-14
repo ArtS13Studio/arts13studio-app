@@ -6,8 +6,8 @@ window.ARTS13 = {
    "cover": "old-norse-odin-narod-player.webp",
    "audio": "old-norse-odin-narod.mp3",
    "duration": "3:02",
-   "mood": "«Много голосов, одна песня» — так звучит припев по-русски.",
-   "story": "Мать подаёт хлеб и соль. Бабушка поёт старую песню, а ребёнок уже знает каждое слово. Весной река уносит мост. Сестра приносит верёвку, отец рубит дерево, брат несёт его к реке. Вскоре под ногами танцующих детей снова гремят доски. Когда бабушка умолкает, ребёнок продолжает петь, и с другого берега ему отвечает голос.",
+   "mood": "Антирелиз",
+   "story": "",
    "url": "https://arts13studio.github.io/music/#track-old-norse-odin-narod"
   },
   {
@@ -180,6 +180,69 @@ window.ARTS13 = {
    "mood": "Антирелиз",
    "story": "",
    "url": "https://arts13studio.github.io/music/#track-old-norse-rodnya"
+  },
+  {
+   "title": "На звук",
+   "cover": "line07-01-na-zvuk.webp",
+   "audio": "line07-01-na-zvuk.mp3",
+   "duration": "3:13",
+   "mood": "#Линия 07 · трек 1",
+   "story": "",
+   "url": "https://arts13studio.github.io/music/"
+  },
+  {
+   "title": "Я за тебя",
+   "cover": "line07-02-ya-za-tebya.webp",
+   "audio": "line07-02-ya-za-tebya.mp3",
+   "duration": "3:15",
+   "mood": "#Линия 07 · трек 2",
+   "story": "",
+   "url": "https://arts13studio.github.io/music/"
+  },
+  {
+   "title": "Не горят",
+   "cover": "line07-03-ne-goryat.webp",
+   "audio": "line07-03-ne-goryat.mp3",
+   "duration": "3:46",
+   "mood": "#Линия 07 · трек 3",
+   "story": "",
+   "url": "https://arts13studio.github.io/music/"
+  },
+  {
+   "title": "Живые",
+   "cover": "line07-04-zhivye.webp",
+   "audio": "line07-04-zhivye.mp3",
+   "duration": "3:42",
+   "mood": "#Линия 07 · трек 4",
+   "story": "",
+   "url": "https://arts13studio.github.io/music/"
+  },
+  {
+   "title": "Стучи",
+   "cover": "line07-05-stuchi.webp",
+   "audio": "line07-05-stuchi.mp3",
+   "duration": "3:31",
+   "mood": "#Линия 07 · трек 5",
+   "story": "",
+   "url": "https://arts13studio.github.io/music/"
+  },
+  {
+   "title": "Пять теней",
+   "cover": "line07-06-pyat-teney.webp",
+   "audio": "line07-06-pyat-teney.mp3",
+   "duration": "3:35",
+   "mood": "#Линия 07 · трек 6",
+   "story": "",
+   "url": "https://arts13studio.github.io/music/"
+  },
+  {
+   "title": "RE:GAME — Не горят",
+   "cover": "regame-ne-goryat.webp",
+   "audio": "regame-ne-goryat.mp3",
+   "duration": "3:30",
+   "mood": "Первая версия трека",
+   "story": "",
+   "url": "https://arts13studio.github.io/music/"
   }
  ],
  "albums": [
@@ -190,6 +253,20 @@ window.ARTS13 = {
    "about": "Ключевой трек студии прямо сейчас.",
    "tracks": [
     19
+   ]
+  },
+  {
+   "id": "line-07",
+   "title": "#Линия 07",
+   "eyebrow": "13 AI the Dark · новый альбом",
+   "about": "Киберпанк-рок о городе после конца света: шесть историй Элис и её команды.",
+   "tracks": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
    ]
   },
   {
@@ -213,6 +290,7 @@ window.ARTS13 = {
    "eyebrow": "Отдельные истории",
    "about": "Самостоятельные и совместные релизы проекта. Последний сингл — «Один народ».",
    "tracks": [
+    26,
     0,
     8,
     9,
@@ -247,9 +325,9 @@ window.ARTS13 = {
    "limited": 0,
    "personal": false,
    "title": "Мара",
-   "kind": "Осенняя коллекция · футболка",
+   "kind": "Славянская серия · футболка",
    "badge": "",
-   "about": "Рябина, серебряный узор и глубокий красный. Образ тихой силы и осеннего леса.",
+   "about": "Рябина, серебряный узор и глубокий красный. Образ тихой силы и северного леса.",
    "image": "content/catalog/mara-front.webp",
    "url": "https://arts13studio.github.io/clothing/#autumn-mara"
   },
@@ -263,7 +341,7 @@ window.ARTS13 = {
    "limited": 0,
    "personal": false,
    "title": "Перун",
-   "kind": "Осенняя коллекция · футболка",
+   "kind": "Славянская серия · футболка",
    "badge": "",
    "about": "Дубовые листья, резной топор и красный печатный орнамент. Характер, который держит удар.",
    "image": "content/catalog/perun-front.webp",
@@ -279,7 +357,7 @@ window.ARTS13 = {
    "limited": 0,
    "personal": false,
    "title": "Велес",
-   "kind": "Осенняя коллекция · футболка",
+   "kind": "Славянская серия · футболка",
    "badge": "",
    "about": "Корни, древесные узоры и серебряные детали. История о памяти и своём пути.",
    "image": "content/catalog/veles-front.webp",
@@ -295,7 +373,7 @@ window.ARTS13 = {
    "limited": 0,
    "personal": false,
    "title": "Берегиня",
-   "kind": "Осенняя коллекция · футболка",
+   "kind": "Славянская серия · футболка",
    "badge": "",
    "about": "Колосья, рябина и орнаменты на чёрной ткани. Тепло дома, которое остаётся с тобой.",
    "image": "content/catalog/bereginya-front.webp",
@@ -311,9 +389,9 @@ window.ARTS13 = {
    "limited": 0,
    "personal": false,
    "title": "Травница",
-   "kind": "Осенняя коллекция · футболка",
+   "kind": "Славянская серия · футболка",
    "badge": "",
-   "about": "Лесные травы, тонкий орнамент и красные бусины. Детали, в которых живёт осень.",
+   "about": "Лесные травы, тонкий орнамент и красные бусины. Детали, в которых живёт северное лето.",
    "image": "content/catalog/travnitsa-front.webp",
    "url": "https://arts13studio.github.io/clothing/#autumn-travnitsa"
   },
@@ -327,7 +405,7 @@ window.ARTS13 = {
    "limited": 0,
    "personal": false,
    "title": "Кузнец",
-   "kind": "Осенняя коллекция · футболка",
+   "kind": "Славянская серия · футболка",
    "badge": "",
    "about": "Молот, наковальня и кожаный фартук. Вещь о мастерстве и силе своего дела.",
    "image": "content/catalog/kuznets-front.webp",
@@ -343,7 +421,7 @@ window.ARTS13 = {
    "limited": 0,
    "personal": false,
    "title": "Гусляр",
-   "kind": "Осенняя коллекция · футболка",
+   "kind": "Славянская серия · футболка",
    "badge": "",
    "about": "Струны, резное дерево и красный орнамент. Музыка, которую можно носить с собой.",
    "image": "content/catalog/guslyar-front.webp",
@@ -359,7 +437,7 @@ window.ARTS13 = {
    "limited": 0,
    "personal": false,
    "title": "Витязь",
-   "kind": "Осенняя коллекция · футболка",
+   "kind": "Славянская серия · футболка",
    "badge": "",
    "about": "Щит, кольчуга и серебряная гравировка. Спокойная сила без лишних слов.",
    "image": "content/catalog/vityaz-front.webp",
@@ -375,7 +453,7 @@ window.ARTS13 = {
    "limited": 0,
    "personal": false,
    "title": "Лесовик",
-   "kind": "Осенняя коллекция · футболка",
+   "kind": "Славянская серия · футболка",
    "badge": "",
    "about": "Дубовые листья в волосах и резной посох. Хранитель лесных троп.",
    "image": "content/catalog/lesovik-front.webp",
@@ -391,7 +469,7 @@ window.ARTS13 = {
    "limited": 0,
    "personal": false,
    "title": "Волк",
-   "kind": "Осенняя коллекция · футболка",
+   "kind": "Славянская серия · футболка",
    "badge": "",
    "about": "Серебристая шерсть, берёзовые ветви и красный орнамент. Свобода и верность своим.",
    "image": "content/catalog/volk-front.webp",
@@ -407,7 +485,7 @@ window.ARTS13 = {
    "limited": 0,
    "personal": false,
    "title": "Медведь",
-   "kind": "Осенняя коллекция · футболка",
+   "kind": "Славянская серия · футболка",
    "badge": "",
    "about": "Тёплая шерсть, дубовые листья и рябина. Уверенный характер лесного хозяина.",
    "image": "content/catalog/medved-front.webp",
@@ -423,7 +501,7 @@ window.ARTS13 = {
    "limited": 0,
    "personal": false,
    "title": "Дуб рода",
-   "kind": "Осенняя коллекция · футболка",
+   "kind": "Славянская серия · футболка",
    "badge": "",
    "about": "Разветвлённые корни и серебряно-красная крона. Связь с тем, что даёт опору.",
    "image": "content/catalog/dub-roda-front.webp",
@@ -439,7 +517,7 @@ window.ARTS13 = {
    "limited": 0,
    "personal": false,
    "title": "Конь",
-   "kind": "Осенняя коллекция · футболка",
+   "kind": "Славянская серия · футболка",
    "badge": "",
    "about": "Развевающаяся грива, резная сбруя и красные акценты. Движение и воля.",
    "image": "content/catalog/kon-front.webp",
@@ -455,7 +533,7 @@ window.ARTS13 = {
    "limited": 0,
    "personal": false,
    "title": "Цвет папоротника",
-   "kind": "Осенняя коллекция · футболка",
+   "kind": "Славянская серия · футболка",
    "badge": "",
    "about": "Серебряные листья, мотыльки и алый цветок. Сказочный образ лесной тайны.",
    "image": "content/catalog/paporotnik-front.webp",
@@ -471,11 +549,71 @@ window.ARTS13 = {
    "limited": 0,
    "personal": false,
    "title": "Пряха",
-   "kind": "Осенняя коллекция · футболка",
+   "kind": "Славянская серия · футболка",
    "badge": "",
    "about": "Веретено, красная нить и птицы в орнаменте. История, которую создают руки.",
    "image": "content/catalog/pryakha-front.webp",
    "url": "https://arts13studio.github.io/clothing/#autumn-pryakha"
+  },
+  {
+   "id": "hoodie-odin-narod",
+   "ref": "13TH-HOODIE-ODIN-NAROD",
+   "categories": [
+    "hoodies"
+   ],
+   "limited": 0,
+   "personal": false,
+   "title": "Один народ",
+   "kind": "#Old Norse · худи",
+   "badge": "",
+   "about": "На спине — обложка трека «Один народ»: танец на мосту на закате. На груди — строка припева «Margar raddir, einn sǫngr».",
+   "image": "content/catalog/odin-narod-1.webp",
+   "url": "https://arts13studio.github.io/clothing/#hoodie-odin-narod"
+  },
+  {
+   "id": "hoodie-naravne",
+   "ref": "13TH-HOODIE-NARAVNE",
+   "categories": [
+    "hoodies"
+   ],
+   "limited": 0,
+   "personal": false,
+   "title": "Наравне",
+   "kind": "#Old Norse · худи",
+   "badge": "",
+   "about": "Огонь, облака и древесные кольца в цветах норвежского флага и надпись «Ek stend jafnfœtis goðum mínum». На груди — облачное 13.",
+   "image": "content/catalog/naravne-1.webp",
+   "url": "https://arts13studio.github.io/clothing/#hoodie-naravne"
+  },
+  {
+   "id": "hoodie-severnoe-more",
+   "ref": "13TH-HOODIE-SEVERNOE-MORE",
+   "categories": [
+    "hoodies"
+   ],
+   "limited": 0,
+   "personal": false,
+   "title": "Северное море",
+   "kind": "#Old Norse · худи",
+   "badge": "",
+   "about": "Элис на фоне северной волны, пена переходит в серебристое плетение. На груди — «Своим богам я родня».",
+   "image": "content/catalog/severnoe-more-1.webp",
+   "url": "https://arts13studio.github.io/clothing/#hoodie-severnoe-more"
+  },
+  {
+   "id": "hoodie-alyy-shtorm",
+   "ref": "13TH-HOODIE-ALYY-SHTORM",
+   "categories": [
+    "hoodies"
+   ],
+   "limited": 0,
+   "personal": false,
+   "title": "Алый шторм",
+   "kind": "#Old Norse · худи",
+   "badge": "",
+   "about": "Элис в свете алой молнии в серебристом плетении и надпись «Своим богам я родня». На груди — #Old Norse и 13 AI the Dark.",
+   "image": "content/catalog/alyy-shtorm-1.webp",
+   "url": "https://arts13studio.github.io/clothing/#hoodie-alyy-shtorm"
   },
   {
    "id": "item-11",

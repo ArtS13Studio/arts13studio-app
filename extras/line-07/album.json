@@ -1,0 +1,57 @@
+{
+ "albums": [
+  {
+   "id": "line-07",
+   "title": "#Линия 07",
+   "eyebrow": "13 AI the Dark · новый альбом",
+   "about": "Киберпанк-рок о городе после конца света: шесть историй Элис и её команды.",
+   "after": "new",
+   "tracks": [
+    {
+     "title": "На звук",
+     "audio": "line07-01-na-zvuk.mp3",
+     "cover": "line07-01-na-zvuk.webp",
+     "mood": "#Линия 07 · трек 1"
+    },
+    {
+     "title": "Я за тебя",
+     "audio": "line07-02-ya-za-tebya.mp3",
+     "cover": "line07-02-ya-za-tebya.webp",
+     "mood": "#Линия 07 · трек 2"
+    },
+    {
+     "title": "Не горят",
+     "audio": "line07-03-ne-goryat.mp3",
+     "cover": "line07-03-ne-goryat.webp",
+     "mood": "#Линия 07 · трек 3"
+    },
+    {
+     "title": "Живые",
+     "audio": "line07-04-zhivye.mp3",
+     "cover": "line07-04-zhivye.webp",
+     "mood": "#Линия 07 · трек 4"
+    },
+    {
+     "title": "Стучи",
+     "audio": "line07-05-stuchi.mp3",
+     "cover": "line07-05-stuchi.webp",
+     "mood": "#Линия 07 · трек 5"
+    },
+    {
+     "title": "Пять теней",
+     "audio": "line07-06-pyat-teney.mp3",
+     "cover": "line07-06-pyat-teney.webp",
+     "mood": "#Линия 07 · трек 6"
+    }
+   ]
+  }
+ ],
+ "singles": [
+  {
+   "title": "RE:GAME — Не горят",
+   "audio": "regame-ne-goryat.mp3",
+   "cover": "regame-ne-goryat.webp",
+   "mood": "Первая версия трека"
+  }
+ ]
+}
